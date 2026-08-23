@@ -48,8 +48,7 @@ hl.bind(
     -- Reload waybar
     modCtrlShift .. " + R",
     function()
-        hl.dispatch(hl.dsp.exec_cmd("pkill waybar && waybar"))
-        hl.dispatch(hl.dsp.exec_cmd("waybar"))
+        hl.dispatch(hl.dsp.exec_cmd("~/.config/waybar/scripts/refresh.sh"))
     end
 )
 hl.bind(

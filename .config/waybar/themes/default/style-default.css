@@ -30,7 +30,7 @@ tooltip {
     background:@background;
     color: @color7;
 }
-#clock:hover, #custom-pacman:hover, #custom-notification:hover,#bluetooth:hover,#network:hover,#battery:hover, #cpu:hover,#memory:hover,#temperature:hover{
+#clock:hover, #custom-notification:hover,#pulseaudio:hover,#custom-media:hover,#bluetooth:hover,#network:hover,#battery:hover, #cpu:hover,#memory:hover,#temperature:hover{
     transition: all .3s ease;
     color:@color9;
 }
@@ -44,7 +44,7 @@ tooltip {
     color:@color7;
     transition: all .3s ease;
 }
-#custom-pacman{
+#pulseaudio, #custom-media{
     padding: 0px 5px;
     transition: all .3s ease;
     color:@color7;

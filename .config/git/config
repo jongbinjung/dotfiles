@@ -1,0 +1,18 @@
+[blame]
+    date = short
+[format]
+    pretty = format:%C(auto)%h%d %C(green)%aN%Creset %s
+[core]
+    pager = delta
+[alias]
+    tags = log --no-walk --tags --color --pretty='%C(auto)%h%d%Creset %s %C(blue)(%ad)'
+[log]
+    date = relative
+[delta]
+    navigate = true
+    light = false
+[merge]
+    conflictstyle = diff3
+[diff]
+    colorMoved = default
+	path = /home/jongbin/repos/dotfiles/.config/git/config

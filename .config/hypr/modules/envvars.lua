@@ -8,10 +8,12 @@ hl.env("GDK_SCALE", "1.25")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("SSH_AUTH_SOCK", "$XDG_RUNTIME_DIR/ssh-agent.socket")
 
-hl.env("QT_IM_MODULE", "ibus")
+hl.env("GTK_IM_MODULE", "fcitx")
+hl.env("QT_IM_MODULE", "fcitx")
 hl.env("QT_IM_MODULES", "wayland;fcitx;ibus")
 hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
 hl.env("QT_QPA_PLATFORM", "wayland")
+hl.env("XMODIFIERS", "@im=fcitx")
 
 -- toolkit-specific scale
 hl.env("GDK_SCALE", "2")

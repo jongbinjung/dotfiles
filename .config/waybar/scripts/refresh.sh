@@ -1,12 +1,4 @@
 #!/bin/bash
 
-# Check if waybar is running
-if pgrep -x "waybar" > /dev/null; then
-    # If running, kill the waybar process
-    pkill -x "waybar"
-else
-    # If not running, start waybar
-    waybar &
-fi
-
-
+pkill -x waybar 2>/dev/null || true
+nohup waybar >/dev/null 2>&1 &

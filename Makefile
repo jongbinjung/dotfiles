@@ -26,5 +26,7 @@ theme:
 ## Run static checks that do not require a desktop session.
 check:
 	bash -n scripts/*.sh
+	bash -n .config/waybar/scripts/*.sh
+	jq -e . .config/waybar/modules.json .config/waybar/config .config/waybar/themes/*/config-* >/dev/null
 	zsh -n scripts/setup_zsh.sh zsh/*.zsh
 	uv run scripts/generate_theme.py --check

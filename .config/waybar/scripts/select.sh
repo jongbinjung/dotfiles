@@ -21,7 +21,7 @@ apply_theme() {
     if ! {
         printf '%s\n\n' '@import url("colors.generated.css");' > "$style_tmp" &&
         cat "$style_source" >> "$style_tmp" &&
-        cp "$config_source" "$config_tmp"
+        jq -s '.[0] * .[1]' "$WAYBAR_DIR/modules.json" "$config_source" > "$config_tmp"
     }; then
         rm -f "$style_tmp" "$config_tmp"
         return 1
@@ -30,8 +30,7 @@ apply_theme() {
     chmod 0644 "$style_tmp" "$config_tmp"
     mv "$style_tmp" "$STYLECSS"
     mv "$config_tmp" "$CONFIG"
-    pkill waybar || true
-    waybar &
+    "$WAYBAR_DIR/scripts/refresh.sh"
 }
 main() {
     choice=$(menu | wofi -c ~/.config/wofi/waybar -s ~/.config/wofi/style-waybar.css --show dmenu --prompt "  Select Waybar (Scroll with Arrows)" -n)
