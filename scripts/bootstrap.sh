@@ -128,12 +128,21 @@ install_macos() {
     record_step 'check Homebrew' failed
     return 0
   fi
-  local packages=(git git-delta fzf ripgrep tmux)
+  local packages=(git git-delta fzf ripgrep tmux mdcat)
   [[ $PROFILE == dev || $PROFILE == mac-gui ]] && packages+=(dprint marksman)
   run brew install "${packages[@]}"
   if [[ $PROFILE == mac-gui ]]; then
     run brew install --cask easy-move+resize
     log 'Grant Easy Move+Resize Accessibility permission in System Settings if prompted.'
+  fi
+  if [[ $PROFILE == dev ]]; then
+    if [[ -x "$HOME/.cargo/bin/rustup" ]]; then
+      log 'rustup already installed; skipping.'
+      record_step 'install rustup' succeeded
+    else
+      run bash -c 'curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable'
+      log 'Ensure ~/.cargo/bin is in your PATH (source "$HOME/.cargo/env").'
+    fi
   fi
 }
 
@@ -144,11 +153,16 @@ install_fedora() {
     return 0
   fi
   local packages=(git git-delta fzf ripgrep tmux)
-  [[ $PROFILE == dev ]] && packages+=(dprint)
+  [[ $PROFILE == dev ]] && packages+=(dprint rust)
   [[ $PROFILE == fedora-desktop ]] && packages+=(cliphist wl-clipboard fcitx5 fcitx5-hangul)
   local confirmation=()
   (( YES )) && confirmation=(-y)
   run sudo dnf install "${confirmation[@]}" "${packages[@]}"
+  # mdcat is not in the official Fedora repos, so enable its Copr only for
+  # the install and disable it again to leave no repo file behind.
+  run sudo dnf copr enable "${confirmation[@]}" lunaryorn/mdcat
+  run sudo dnf install "${confirmation[@]}" mdcat
+  run sudo dnf copr disable "${confirmation[@]}" lunaryorn/mdcat
 }
 
 install_packages() {
