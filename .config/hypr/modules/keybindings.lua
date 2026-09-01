@@ -4,7 +4,8 @@
 -- Programs
 local terminal    = "ghostty"
 local fileManager = "nautilus"
-local menu        = "hyprlauncher"
+-- Rofi (Wayland, from Fedora repo). Try it for a week; to revert set menu back to "hyprlauncher".
+local menu        = "rofi -show drun"
 
 -- Modifiers
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
@@ -59,6 +60,8 @@ hl.bind(
 
 -- Quick-launch
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+-- One fuzzy prompt across apps + run + windows (Rofi combi mode)
+hl.bind(modShift .. " + R", hl.dsp.exec_cmd("rofi -show combi"))
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 

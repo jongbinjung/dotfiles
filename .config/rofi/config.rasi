@@ -1,0 +1,33 @@
+/* vim: set ts=4 sw=4 tw=120 et : */
+
+configuration {
+    /* Default mode: applications */
+    modi: "drun,run,combi";
+    show-icons: true;
+    display-drun: " Apps  ";
+    display-run: " Run  ";
+    display-combi: " Anything  ";
+    icon-size: 24;
+    sort: fzf;
+    case-sensitive: false;
+    /* Keybindings: vim-ish vertical nav already default; keep them */
+    /* key-b&n: "alt+Return"; -- toggle case sensitivity (commented, uses default) */
+}
+
+/* combi: one fuzzy prompt across apps, terminals commands, windows, files */
+combi {
+    enabled: true;
+    drun-command:      {enabled: true; command: false;}
+    run-command:       {enabled: true;}
+    window-command:    {enabled: true;}
+    filebrowser-command: {enabled: false;}
+    browser:           {enabled: false;}
+    ssh-command:       {enabled: false;}
+}
+
+/* Plain app launcher (SUPER + R) */
+drun {
+    enabled: true;
+}
+
+@theme "desk.rasi"

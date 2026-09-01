@@ -1,0 +1,136 @@
+/* vim: set ts=4 sw=4 tw=120 et :
+ * Rofi theme hand-synced with theme/schemes/nord.toml (see palette_generated.conf).
+ * Not part of the generated palette adapter set yet; regenerate by hand when
+ * the active scheme changes (or add a rofi adapter to scripts/generate_theme.py).
+ */
+
+* {
+    /* Nord-ish base tuned to the semantic roles in theme/schemes/nord.toml */
+    bg:            #2E3440;
+    bg-a:          rgba(59, 66, 82, 0.72);   /* surface_secondary */
+    fg:            #D8DEE9;                  /* text */
+    fg-a:          rgba(216, 222, 233, 0.6); /* dimmed text */
+    accent:        #81A1C1;                  /* accent */
+    accent-bright: #88C0D0;                  /* accent_bright */
+    osize:         1px;                      /* border width */
+
+    font:          "Fira Code Nerd Font" 11;
+}
+
+window {
+    width:      460px;
+    height:     0;
+    location:   center;
+    anchor:     center;
+    transparency: real;
+    background-color: @bg-a;
+    border-color: @accent;
+    border: @osize solid;
+    border-radius: 10px;
+}
+
+mainbox {
+    spacing: 6px;
+    children: [ prompt, listview, message, mode-button ];
+    background-color: @bg;
+    padding: 8px;
+    border-radius: 10px;
+}
+
+prompt {
+    font: "Fira Code Nerd Font" 12;
+    padding: 4px 8px;
+    background-color: @bg-a;
+    foreground-color: @fg;
+    border: 1px solid @accent;
+    border-radius: 6px;
+    text-align: left;
+}
+
+prompt entry, mode-button, entry {
+    background-color: @bg;
+    foreground-color: @fg;
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    spacing: 3px;
+    background-color: @bg;
+    cycle: true;
+}
+
+row {
+    background-color: @bg;
+    foreground-color: @fg;
+    border-radius: 6px;
+    padding: 3px 6px;
+}
+
+row.selected {
+    background-color: @accent;
+    foreground-color: @bg;
+}
+
+row.selected active {
+    background-color: @accent-bright;
+    color: @bg;
+}
+
+row active {
+    foreground-color: @accent-bright;
+}
+
+element {
+    padding: 2px 8px;
+    spacing: 8px;
+}
+
+element-text {
+    background-color: inherit;
+    foreground-color: inherit;
+}
+
+element-icon {
+    background-color: inherit;
+    foreground-color: inherit;
+    size: 18px;
+}
+
+mode-button {
+    padding: 4px;
+    background-color: @bg-a;
+    foreground-color: @fg-a;
+    border-radius: 6px;
+    text-align: center;
+}
+
+mode-button.selected {
+    background-color: @accent;
+    foreground-color: @bg;
+}
+
+message {
+    spacing: 6px;
+    background-color: @bg;
+}
+
+button {
+    background-color: @bg-a;
+    foreground-color: @fg;
+    padding: 4px;
+}
+
+button.selected {
+    background-color: @accent;
+    foreground-color: @bg;
+}
+
+inputbar {
+    spacing: 6px;
+    background-color: @bg;
+    children: [ prompt, mode-button ];
+    padding: 6px;
+    border-radius: 6px;
+    background-color: @bg-a;
+}
