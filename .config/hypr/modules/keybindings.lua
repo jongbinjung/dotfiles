@@ -66,11 +66,13 @@ hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 
 -- Input method (fcitx5): toggle EN/KR globally from the compositor, so no app
--- (browser, editor, game) can swallow the in-app trigger key. Works via the
--- fcitx5 DBus daemon, and with ShareInputState=All one press syncs all windows.
+-- (browser, editor, game) can swallow the in-app trigger key. `fcitx5-remote -t`
+-- is a single D-Bus call (no bash, no state query) to keep the activation
+-- lag under a few ms — typing within ~50ms of the toggle can still race.
+-- (Was: bash script doing state-query + -o/-c, ~50ms.)
 hl.bind(
     mainMod .. " + Space",
-    hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/fcitx5-toggle.sh")
+    hl.dsp.exec_cmd("fcitx5-remote -t")
 )
 
 -- Window management
