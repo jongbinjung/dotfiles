@@ -10,7 +10,10 @@ hl.env("SSH_AUTH_SOCK", "$XDG_RUNTIME_DIR/ssh-agent.socket")
 
 hl.env("GTK_IM_MODULE", "fcitx")
 hl.env("QT_IM_MODULE", "fcitx")
-hl.env("QT_IM_MODULES", "wayland;fcitx;ibus")
+-- Prefer fcitx's Qt immodule over Qt's builtin text-input so all apps share
+-- one IM state path (was: "wayland;fcitx;ibus"). Revert that order if some
+-- Qt6 app's preedit/candidate popup regresses.
+hl.env("QT_IM_MODULES", "fcitx;ibus")
 hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
 hl.env("QT_QPA_PLATFORM", "wayland")
 hl.env("XMODIFIERS", "@im=fcitx")

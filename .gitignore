@@ -5,3 +5,7 @@ krb5.conf
 
 # tmux plugins are managed via tpm
 .config/tmux/plugins
+
+# fcitx5 generated caches / logs
+.config/fcitx5/conf/cached_layouts
+.config/fcitx5/crash.log

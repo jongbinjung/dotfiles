@@ -65,6 +65,14 @@ hl.bind(modShift .. " + R", hl.dsp.exec_cmd("rofi -show combi"))
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 
+-- Input method (fcitx5): toggle EN/KR globally from the compositor, so no app
+-- (browser, editor, game) can swallow the in-app trigger key. Works via the
+-- fcitx5 DBus daemon, and with ShareInputState=All one press syncs all windows.
+hl.bind(
+    mainMod .. " + Space",
+    hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/fcitx5-toggle.sh")
+)
+
 -- Window management
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))

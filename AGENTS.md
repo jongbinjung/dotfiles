@@ -6,7 +6,18 @@
 - `.config/waybar/` — status bar with `themes/` (default, experimental, line, zen) and its own `style.css`.
 - `.config/wofi/` — Hyprlauncher/Wofi launcher (legacy/backup; see Rofi note below).
 - `.config/swaync/` — notifications.
+- `.config/fcitx5/` — fcitx5 (Hangul input method) config, tracked in-repo with `~/.config/fcitx5` symlinked to it (same pattern as `.config/hypr`). Key files: `config` (global: hotkeys, `ShareInputState=All`), `profile` (group: keyboard-us + hangul), `conf/hangul.conf` (IME settings), `conf/waylandim.conf`. `conf/cached_layouts` + `crash.log` are generated (gitignored).
 - Stack: Fedora, Ghostty (terminal), Nautilus (file manager), Fcitx5 (Hangul input method), uv for Python tooling.
+
+## Input method: Fcitx5 (En/Kr bilingual)
+
+- Single IME stack: **fcitx5 only** (5.1.19, `fcitx5-hangul`). IBus packages coexist but are dormant; fcitx5's IBusFrontend addon serves Wine apps (KakaoTalk). Don't add a second IME daemon.
+- Env vars (in `modules/envvars.lua` + `envvars.conf`): `GTK_IM_MODULE=fcitx`, `QT_IM_MODULE=fcitx`, `QT_IM_MODULES=fcitx;ibus` (fcitx-first so all toolkits share one IM state path), `XMODIFIERS=@im=fcitx`.
+- **Global EN/KR state**: `ShareInputState=All` in `.config/fcitx5/config` — one toggle syncs every window. This was the fix for "Nautilus search / new windows default to English and flip back on focus" (was `No` = per-context state). `ActiveByDefault=False` is deliberate: session starts in English.
+- **Keybinds**: `SUPER + SPACE` → `~/.config/hypr/scripts/fcitx5-toggle.sh` (checks `fcitx5-remote` state, then `-o`/`-c`). Needed because apps can swallow in-app trigger keys; note `fcitx5 -e toggle` does NOT exist in the Fedora build — only `fcitx5-remote {state, -o, -c}`. Dubeolsik `Hangul`/`Romaja` keys also work as per-keyboard triggers (fcitx hotkey config).
+- Debug: `fcitx5-remote` (state: 1=English, 2=Hangul), `fcitx5-diagnose`, `fcitx5 -vvv -r` while reproing.
+- Tried but **not usable on current build**: Hyprland's native IME (`wayland { input_method = "hyprland-ime-fcitx5" }`, Hyprland 0.47+) — not compiled into the Fedora 0.55.4 binary (`strings /usr/bin/hyprland | grep hyprland-ime` → nothing). Re-check after future Hyprland upgrades; it improves preedit/popup placement on wlroots.
+- Backlog (nice, not broken): Hangul **Word Commit** (currently char-by-char), `fcitx5-kim-panel` for a nicer tray UI.
 
 ## App launcher: Rofi (experiment, started 2026)
 
