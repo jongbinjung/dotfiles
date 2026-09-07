@@ -15,6 +15,10 @@ hl.config({
             natural_scroll = false,
         },
     },
+
+    cursor = {
+        no_warps = true, -- keep the cursor in place when focus changes (movefocus/focuswindow)
+    },
 })
 
 -- Example per-device config
