@@ -6,6 +6,7 @@ local terminal    = "ghostty"
 local fileManager = "nautilus"
 -- Rofi (Wayland, from Fedora repo). Try it for a week; to revert set menu back to "hyprlauncher".
 local menu        = "rofi -show drun"
+local screenshotMenu = "~/.config/hypr/scripts/screenshot.sh"
 
 -- Modifiers
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
@@ -74,6 +75,13 @@ hl.bind(
     mainMod .. " + Space",
     hl.dsp.exec_cmd("fcitx5-remote -t")
 )
+
+-- Screenshots: Ctrl+Shift mirrors the macOS screenshot shortcuts. Hyprshot
+-- freezes the screen while selecting and saves to Pictures while also copying
+-- the image to the clipboard.
+hl.bind("CTRL + SHIFT + 3", hl.dsp.exec_cmd("hyprshot -m output -z"))
+hl.bind("CTRL + SHIFT + 4", hl.dsp.exec_cmd("hyprshot -m region -z"))
+hl.bind("CTRL + SHIFT + 5", hl.dsp.exec_cmd(screenshotMenu))
 
 -- Window management
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
