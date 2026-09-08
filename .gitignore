@@ -9,3 +9,6 @@ krb5.conf
 # fcitx5 generated caches / logs
 .config/fcitx5/conf/cached_layouts
 .config/fcitx5/crash.log
+
+# auth tokens / machine-local secrets
+.config/hypr/token.json
