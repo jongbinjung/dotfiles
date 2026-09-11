@@ -6,7 +6,8 @@
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "wayland")
 hl.env("GDK_SCALE", "1.25")
 hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("SSH_AUTH_SOCK", "$XDG_RUNTIME_DIR/ssh-agent.socket")
+-- Fedora's systemd socket-activated OpenSSH agent.
+hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR") .. "/ssh-agent.socket")
 
 hl.env("GTK_IM_MODULE", "fcitx")
 hl.env("QT_IM_MODULE", "fcitx")
