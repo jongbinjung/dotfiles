@@ -12,7 +12,7 @@
 ## Input method: Fcitx5 (En/Kr bilingual)
 
 - Single IME stack: **fcitx5 only** (5.1.19, `fcitx5-hangul`). IBus packages coexist but are dormant; fcitx5's IBusFrontend addon serves Wine apps (KakaoTalk). Don't add a second IME daemon.
-- Env vars (in `modules/envvars.lua` + `envvars.conf`): `GTK_IM_MODULE=fcitx`, `QT_IM_MODULE=fcitx`, `QT_IM_MODULES=fcitx;ibus` (fcitx-first so all toolkits share one IM state path), `XMODIFIERS=@im=fcitx`.
+- Env vars (in `modules/envvars.lua` + `envvars.conf`): `QT_IM_MODULES=wayland;fcitx;ibus` (native Qt Wayland input first), `XMODIFIERS=@im=fcitx`. GTK's global `GTK_IM_MODULE` and Qt's legacy `QT_IM_MODULE` are intentionally unset; use `QT_IM_MODULE=fcitx` per application for Qt5/legacy apps that need Fcitx's platform plugin.
 - **Global EN/KR state**: `ShareInputState=All` in `.config/fcitx5/config` — one toggle syncs every window. This was the fix for "Nautilus search / new windows default to English and flip back on focus" (was `No` = per-context state). `ActiveByDefault=False` is deliberate: session starts in English.
 - **Keybinds**: `SUPER + SPACE` → `fcitx5-remote -t` (single D-Bus call, ~4ms; toggle EN↔KR globally). Needed because apps can swallow in-app trigger keys. Note `fcitx5 -e toggle` does NOT exist in the Fedora build — only `fcitx5-remote {state, -o, -c, -t}`. Known residual: typing *immediately* after the toggle can leak the first 1–2 chars as English (activation race); see debug below.
 - Debug: `fcitx5-remote` (state: 1=English, 2=Hangul), `fcitx5-diagnose`.
