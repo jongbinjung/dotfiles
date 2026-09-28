@@ -120,6 +120,9 @@ deploy_config() {
   link_file "$ROOT/.config/tmux/tmux.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/tmux/tmux.conf"
   link_file "$ROOT/bin/tmux-worktree-window" "$HOME/bin/tmux-worktree-window"
   link_file "$ROOT/.config/git/config" "${XDG_CONFIG_HOME:-$HOME/.config}/git/config"
+  if [[ $PROFILE == fedora-desktop ]]; then
+    link_file "$ROOT/.config/rofi" "${XDG_CONFIG_HOME:-$HOME/.config}/rofi"
+  fi
 }
 
 install_macos() {
@@ -154,7 +157,7 @@ install_fedora() {
   fi
   local packages=(git git-delta fzf ripgrep tmux)
   [[ $PROFILE == dev ]] && packages+=(dprint rust)
-  [[ $PROFILE == fedora-desktop ]] && packages+=(cliphist wl-clipboard fcitx5 fcitx5-hangul)
+  [[ $PROFILE == fedora-desktop ]] && packages+=(cliphist wl-clipboard fcitx5 fcitx5-hangul rofi code-new-roman-nerd-fonts fira-code-nerd-fonts naver-nanum-gothic-fonts google-noto-sans-cjk-vf-fonts)
   local confirmation=()
   (( YES )) && confirmation=(-y)
   run sudo dnf install "${confirmation[@]}" "${packages[@]}"

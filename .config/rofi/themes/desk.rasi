@@ -1,20 +1,11 @@
-/* vim: set ts=4 sw=4 tw=120 et :
- * Rofi theme hand-synced with theme/schemes/nord.toml (see palette_generated.conf).
- * Not part of the generated palette adapter set yet; regenerate by hand when
- * the active scheme changes (or add a rofi adapter to scripts/generate_theme.py).
- */
+/* vim: set ts=4 sw=4 tw=120 et : */
+
+@import "colors.generated.rasi"
 
 * {
-    /* Nord-ish base tuned to the semantic roles in theme/schemes/nord.toml */
-    bg:            #2E3440;
-    bg-a:          rgba(59, 66, 82, 0.72);   /* surface_secondary */
-    fg:            #D8DEE9;                  /* text */
-    fg-a:          rgba(216, 222, 233, 0.6); /* dimmed text */
-    accent:        #81A1C1;                  /* accent */
-    accent-bright: #88C0D0;                  /* accent_bright */
     osize:         1px;                      /* border width */
 
-    font:          "Fira Code Nerd Font" 11;
+    font:          "Fira Code Nerd Font 11";
 }
 
 window {
@@ -22,10 +13,10 @@ window {
     height:     0;
     location:   center;
     anchor:     center;
-    transparency: real;
+    transparency: "real";
     background-color: @bg-a;
     border-color: @accent;
-    border: @osize solid;
+    border: @osize;
     border-radius: 10px;
 }
 
@@ -38,13 +29,13 @@ mainbox {
 }
 
 prompt {
-    font: "Fira Code Nerd Font" 12;
+    font: "Fira Code Nerd Font 12";
     padding: 4px 8px;
     background-color: @bg-a;
     foreground-color: @fg;
-    border: 1px solid @accent;
+    border: 1px;
     border-radius: 6px;
-    text-align: left;
+    horizontal-align: 0;
 }
 
 prompt entry, mode-button, entry {
@@ -74,7 +65,7 @@ row.selected {
 
 row.selected active {
     background-color: @accent-bright;
-    color: @bg;
+    text-color: @bg;
 }
 
 row active {

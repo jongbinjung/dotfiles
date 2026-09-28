@@ -57,6 +57,19 @@ uv run scripts/generate_theme.py --check
 
 `make check` runs shell syntax checks and verifies generated theme files.
 
+## Fonts
+
+Font binaries are not bundled in the repository. On Fedora, install the
+referenced fonts from packages as needed, for example:
+
+```sh
+sudo dnf install code-new-roman-nerd-fonts fira-code-nerd-fonts \
+  naver-nanum-gothic-fonts google-noto-sans-cjk-vf-fonts
+```
+
+The Hyprlock configuration also uses SF Pro Display, which must be installed
+separately from a source licensed to you.
+
 ## Scope
 
 The repository intentionally does not install Oh My Zsh, pyenv, TPM, or

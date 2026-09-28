@@ -37,8 +37,8 @@ EOF
 }
 
 check hyprpicker || {
-  notify "hyprpicker is not installed"
-  exit
+  notify-send "Color Picker" "hyprpicker is not installed"
+  exit 1
 }
 killall -q hyprpicker
 color=$(hyprpicker | grep -v "^\[ERR\]")

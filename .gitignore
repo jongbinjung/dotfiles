@@ -2,6 +2,7 @@
 krb5.conf
 *.swp
 .venv/
+.fonts/
 
 # tmux plugins are managed via tpm
 .config/tmux/plugins

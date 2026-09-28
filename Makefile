@@ -25,8 +25,13 @@ theme:
 
 ## Run static checks that do not require a desktop session.
 check:
-	bash -n scripts/*.sh
-	bash -n .config/waybar/scripts/*.sh
-	jq -e . .config/waybar/modules.json .config/waybar/config .config/waybar/themes/*/config-* >/dev/null
-	zsh -n scripts/setup_zsh.sh zsh/*.zsh
+	@for f in scripts/*.sh .config/*/scripts/*.sh .config/swaync/refresh.sh; do \
+		[ -f "$$f" ] || continue; \
+		bash -n "$$f" || exit 1; \
+	done
+	@for f in zsh/zshrc zsh/*.zsh; do \
+		[ -f "$$f" ] || continue; \
+		zsh -n "$$f" || exit 1; \
+	done
+	jq -e . .config/waybar/modules.json .config/waybar/config .config/waybar/themes/*/config-* .config/swaync/config.json .config/hypr/.luarc.json >/dev/null
 	uv run scripts/generate_theme.py --check

@@ -15,4 +15,3 @@
     conflictstyle = diff3
 [diff]
     colorMoved = default
-	path = /home/jongbin/repos/dotfiles/.config/git/config

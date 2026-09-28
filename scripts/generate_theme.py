@@ -35,7 +35,7 @@ OUTPUT_PATHS = {
     "hyprlock": ROOT / ".config/hypr/palette_generated.conf",
     "waybar": ROOT / ".config/waybar/colors.generated.css",
     "swaync": ROOT / ".config/swaync/colors.generated.css",
-    "wofi": ROOT / ".config/wofi/colors.generated.css",
+    "rofi": ROOT / ".config/rofi/themes/colors.generated.rasi",
 }
 
 
@@ -194,8 +194,15 @@ $theme_text_media = rgba({rgb_text('text')}, 0.78)
 @define-color color9 @accent;
 """
 
-    wofi = f"""{css_palette(css_header, colors)}
-@define-color background @surface;
+    rofi = f"""{css_header}
+* {{
+    bg: #{colors['surface']};
+    bg-a: rgba({rgb_text('surface_secondary')}, 0.72);
+    fg: #{colors['text']};
+    fg-a: rgba({rgb_text('text')}, 0.6);
+    accent: #{colors['accent']};
+    accent-bright: #{colors['accent_bright']};
+}}
 """
 
     return {
@@ -203,7 +210,7 @@ $theme_text_media = rgba({rgb_text('text')}, 0.78)
         OUTPUT_PATHS["hyprlock"]: hyprlock,
         OUTPUT_PATHS["waybar"]: waybar,
         OUTPUT_PATHS["swaync"]: swaync,
-        OUTPUT_PATHS["wofi"]: wofi,
+        OUTPUT_PATHS["rofi"]: rofi,
         CONFIG_PATH: f'scheme = "{slug}"\n',
     }
 
@@ -265,7 +272,7 @@ def main() -> int:
     try:
         schemes = load_schemes()
         selected = None
-        if not args.scheme and not args.list:
+        if not args.scheme:
             selected = load_selected_scheme(schemes)
         if args.list:
             for slug in sorted(schemes):
