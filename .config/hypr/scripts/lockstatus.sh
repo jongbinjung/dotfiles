@@ -36,6 +36,88 @@ gpu_usage() {
     printf '%s' '--'
 }
 
+format_network_rate() {
+    LC_ALL=C awk -v bytes_per_second="$1" 'BEGIN {
+        if (bytes_per_second >= 1048576) {
+            printf "%.1f MiB/s", bytes_per_second / 1048576
+        } else if (bytes_per_second >= 1024) {
+            printf "%.1f KiB/s", bytes_per_second / 1024
+        } else {
+            printf "%d B/s", bytes_per_second
+        }
+    }'
+}
+
+network_traffic() {
+    local device sys_class_net stats_dir rx_bytes tx_bytes now
+    local state_file state_dir lock_fd previous_device previous_rx previous_tx previous_time
+    local elapsed_ns rx_rate=0 tx_rate=0
+    sys_class_net=${LOCKSTATUS_SYS_CLASS_NET:-/sys/class/net}
+    device=${LOCKSTATUS_NETWORK_DEVICE:-$(ip -o route get 1.1.1.1 2>/dev/null |
+        awk '{ for (i = 1; i <= NF; i++) if ($i == "dev") { print $(i + 1); exit } }')}
+
+    if [[ -z "$device" ]]; then
+        printf 'NET --'
+        return
+    fi
+
+    stats_dir="$sys_class_net/$device/statistics"
+    if [[ ! -r "$stats_dir/rx_bytes" || ! -r "$stats_dir/tx_bytes" ]]; then
+        printf 'NET --'
+        return
+    fi
+
+    rx_bytes=$(<"$stats_dir/rx_bytes")
+    tx_bytes=$(<"$stats_dir/tx_bytes")
+    if [[ ! "$rx_bytes" =~ ^[0-9]+$ || ! "$tx_bytes" =~ ^[0-9]+$ ]]; then
+        printf 'NET --'
+        return
+    fi
+
+    state_file=${LOCKSTATUS_NETWORK_STATE_FILE:-${XDG_RUNTIME_DIR:-/run/user/$UID}/hyprlock-network-$UID.state}
+    state_dir=${state_file%/*}
+    [[ "$state_dir" != "$state_file" ]] || state_dir=.
+    if ! mkdir -p "$state_dir"; then
+        printf 'NET --'
+        return
+    fi
+    exec {lock_fd}>"$state_file.lock" || {
+        printf 'NET --'
+        return
+    }
+    if ! flock -x "$lock_fd"; then
+        printf 'NET --'
+        return
+    fi
+
+    now=$(date +%s%N 2>/dev/null)
+    if [[ ! "$now" =~ ^[0-9]+$ ]]; then
+        printf 'NET --'
+        return
+    fi
+
+    if [[ -r "$state_file" ]]; then
+        read -r previous_device previous_rx previous_tx previous_time < "$state_file"
+        if [[ "$previous_device" == "$device" &&
+            "$previous_rx" =~ ^[0-9]+$ && "$previous_tx" =~ ^[0-9]+$ &&
+            "$previous_time" =~ ^[0-9]+$ && "$rx_bytes" -ge "$previous_rx" &&
+            "$tx_bytes" -ge "$previous_tx" ]]; then
+            elapsed_ns=$((now - previous_time))
+            if (( elapsed_ns > 0 && elapsed_ns <= 5000000000 )); then
+                rx_rate=$(awk -v bytes="$((rx_bytes - previous_rx))" -v elapsed="$elapsed_ns" \
+                    'BEGIN { printf "%.0f", bytes * 1000000000 / elapsed }')
+                tx_rate=$(awk -v bytes="$((tx_bytes - previous_tx))" -v elapsed="$elapsed_ns" \
+                    'BEGIN { printf "%.0f", bytes * 1000000000 / elapsed }')
+            fi
+        fi
+    fi
+
+    printf '%s %s %s %s\n' "$device" "$rx_bytes" "$tx_bytes" "$now" > "$state_file"
+    printf '󰈀 ↓ %s ↑ %s' \
+        "$(format_network_rate "$rx_rate")" \
+        "$(format_network_rate "$tx_rate")"
+}
+
 case "$1" in
     cpu)
         printf '󰻠 CPU %s' "$(cpu_usage)"
@@ -61,9 +143,6 @@ case "$1" in
         fi
         ;;
     network)
-        device=$(nmcli -t -f DEVICE,TYPE,STATE device status 2>/dev/null |
-            awk -F: '$2 == "wifi" && $3 == "connected" { print $1; exit }')
-        ssid=$(nmcli -g GENERAL.CONNECTION device show "$device" 2>/dev/null)
-        [[ -n "$ssid" ]] && printf '󰤨 %s' "$ssid" || printf '󰤭 offline'
+        network_traffic
         ;;
 esac
