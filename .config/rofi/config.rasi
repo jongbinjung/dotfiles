@@ -2,32 +2,19 @@
 
 configuration {
     /* Default mode: applications */
-    modi: "drun,run,combi";
+    modes: "drun,run,combi,clipboard:~/.config/rofi/scripts/clipboard.sh";
+    combi-modes: "window,drun,run";
     show-icons: true;
-    display-drun: " Apps  ";
-    display-run: " Run  ";
-    display-combi: " Anything  ";
+    display-drun: "Apps";
+    display-run: "Run";
+    display-combi: "Anything";
+    display-clipboard: "Clipboard";
     icon-size: 24;
-    sort: fzf;
+    sort: true;
+    sorting-method: "fzf";
     case-sensitive: false;
     /* Keybindings: vim-ish vertical nav already default; keep them */
     /* key-b&n: "alt+Return"; -- toggle case sensitivity (commented, uses default) */
-}
-
-/* combi: one fuzzy prompt across apps, terminals commands, windows, files */
-combi {
-    enabled: true;
-    drun-command:      {enabled: true; command: false;}
-    run-command:       {enabled: true;}
-    window-command:    {enabled: true;}
-    filebrowser-command: {enabled: false;}
-    browser:           {enabled: false;}
-    ssh-command:       {enabled: false;}
-}
-
-/* Plain app launcher (SUPER + R) */
-drun {
-    enabled: true;
 }
 
 @theme "desk.rasi"

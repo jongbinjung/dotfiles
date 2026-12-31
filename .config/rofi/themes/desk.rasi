@@ -3,125 +3,98 @@
 @import "colors.generated.rasi"
 
 * {
-    osize:         1px;                      /* border width */
-
-    font:          "Fira Code Nerd Font 11";
+    font: "Fira Code Nerd Font 11";
+    background-color: transparent;
+    text-color: @fg;
 }
 
 window {
-    width:      460px;
-    height:     0;
-    location:   center;
-    anchor:     center;
-    transparency: "real";
-    background-color: @bg-a;
+    width: calc(92% min 600px);
+    location: center;
+    anchor: center;
+    background-color: @bg;
+    border: 1px;
     border-color: @accent;
-    border: @osize;
-    border-radius: 10px;
+    border-radius: 16px;
 }
 
 mainbox {
-    spacing: 6px;
-    children: [ prompt, listview, message, mode-button ];
-    background-color: @bg;
-    padding: 8px;
-    border-radius: 10px;
+    children: [ inputbar, listview, message ];
+    padding: 14px;
+    spacing: 10px;
+}
+
+inputbar {
+    children: [ prompt, entry ];
+    padding: 8px 10px;
+    spacing: 12px;
+    background-color: @bg-a;
+    border-radius: 9px;
 }
 
 prompt {
-    font: "Fira Code Nerd Font 12";
-    padding: 4px 8px;
-    background-color: @bg-a;
-    foreground-color: @fg;
-    border: 1px;
+    padding: 3px 8px;
+    background-color: @accent;
+    text-color: @bg;
     border-radius: 6px;
-    horizontal-align: 0;
+    vertical-align: 0.5;
 }
 
-prompt entry, mode-button, entry {
-    background-color: @bg;
-    foreground-color: @fg;
+entry {
+    placeholder: "Type to filter";
+    placeholder-color: @fg-a;
+    vertical-align: 0.5;
 }
 
 listview {
     lines: 8;
     columns: 1;
-    spacing: 3px;
-    background-color: @bg;
+    spacing: 4px;
+    fixed-height: false;
+    dynamic: false;
     cycle: true;
-}
-
-row {
-    background-color: @bg;
-    foreground-color: @fg;
-    border-radius: 6px;
-    padding: 3px 6px;
-}
-
-row.selected {
-    background-color: @accent;
-    foreground-color: @bg;
-}
-
-row.selected active {
-    background-color: @accent-bright;
-    text-color: @bg;
-}
-
-row active {
-    foreground-color: @accent-bright;
+    scrollbar: false;
 }
 
 element {
-    padding: 2px 8px;
-    spacing: 8px;
+    padding: 7px 10px;
+    spacing: 10px;
+    border-radius: 8px;
+}
+
+element normal.normal {
+    background-color: transparent;
+}
+
+element alternate.normal {
+    background-color: @bg-a;
+}
+
+element normal.active, element alternate.active,
+element normal.urgent, element alternate.urgent {
+    text-color: @accent-bright;
+}
+
+element selected.normal, element selected.active, element selected.urgent {
+    background-color: @accent;
+    text-color: @bg;
 }
 
 element-text {
-    background-color: inherit;
-    foreground-color: inherit;
+    text-color: inherit;
+    vertical-align: 0.5;
 }
 
 element-icon {
-    background-color: inherit;
-    foreground-color: inherit;
-    size: 18px;
-}
-
-mode-button {
-    padding: 4px;
-    background-color: @bg-a;
-    foreground-color: @fg-a;
-    border-radius: 6px;
-    text-align: center;
-}
-
-mode-button.selected {
-    background-color: @accent;
-    foreground-color: @bg;
+    size: 20px;
 }
 
 message {
-    spacing: 6px;
-    background-color: @bg;
-}
-
-button {
+    padding: 7px 10px;
     background-color: @bg-a;
-    foreground-color: @fg;
-    padding: 4px;
+    border-radius: 8px;
 }
 
-button.selected {
-    background-color: @accent;
-    foreground-color: @bg;
-}
-
-inputbar {
-    spacing: 6px;
-    background-color: @bg;
-    children: [ prompt, mode-button ];
-    padding: 6px;
-    border-radius: 6px;
-    background-color: @bg-a;
+textbox {
+    text-color: @fg-a;
 }

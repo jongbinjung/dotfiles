@@ -197,9 +197,9 @@ $theme_text_media = rgba({rgb_text('text')}, 0.78)
     rofi = f"""{css_header}
 * {{
     bg: #{colors['surface']};
-    bg-a: rgba({rgb_text('surface_secondary')}, 0.72);
+    bg-a: rgba({rgb_text('surface_secondary')}, 72%);
     fg: #{colors['text']};
-    fg-a: rgba({rgb_text('text')}, 0.6);
+    fg-a: rgba({rgb_text('text')}, 60%);
     accent: #{colors['accent']};
     accent-bright: #{colors['accent_bright']};
 }}
